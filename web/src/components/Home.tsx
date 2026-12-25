@@ -3,7 +3,7 @@ import { useState } from "react";
 import { config, explorer, feePercent, pct, short } from "../lib/ramal";
 import { sample } from "../lib/sample";
 import { COBALT, CORAL, MINT, SKY, colorOf } from "../lib/palette";
-import { DotFlow, OneInFourHundred, lanesFor } from "./Flow";
+import { DotFlow, FeeInDots, lanesFor } from "./Flow";
 
 export function Home({ onUse }: { onUse: (percents: number[]) => void }) {
   return (
@@ -276,10 +276,10 @@ function Pricing() {
           </p>
         </div>
         <div className="calc">
-          <figure className="fee-dots" aria-label="400 dots, one of them amber: the share Ramal keeps">
-            <OneInFourHundred />
+          <figure className="fee-dots" aria-label="2,000 dots, one of them amber: the share Ramal keeps">
+            <FeeInDots />
           </figure>
-          <p className="fee-key">If a payment were 400 dots, Ramal would keep the amber one.</p>
+          <p className="fee-key">If a payment were 2,000 dots, Ramal would keep the amber one.</p>
           <div className="calc-line">
             <label htmlFor="volume">You get paid each month</label>
             <output htmlFor="volume">{money(VOLUMES[i])}</output>

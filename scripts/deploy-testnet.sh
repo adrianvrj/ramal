@@ -3,7 +3,7 @@
 # the SDK and the web app read (packages/sdk/src/deployment.testnet.json).
 #
 #   ./scripts/deploy-testnet.sh            # uses/creates identity "router-poc-deployer"
-#   IDENTITY=my-key TREASURY=G... FEE_BPS=25 ./scripts/deploy-testnet.sh
+#   IDENTITY=my-key TREASURY=G... FEE_BPS=5 ./scripts/deploy-testnet.sh
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -12,7 +12,7 @@ IDENTITY="${IDENTITY:-router-poc-deployer}"
 WASM_DIR="$ROOT/target/wasm32v1-none/release"
 OUT="$ROOT/packages/sdk/src/deployment.testnet.json"
 # Protocol fee for routers from this factory. It can never change afterwards.
-FEE_BPS="${FEE_BPS:-25}"
+FEE_BPS="${FEE_BPS:-5}"
 # Circle's testnet USDC issuer.
 USDC_ISSUER="GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
 

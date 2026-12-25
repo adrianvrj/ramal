@@ -6,7 +6,7 @@ and the partner each get their share in the same Stellar transaction.
 ```
                                   ┌─▶ seller       90%
 buyer ──▶ your app ──▶ router ────┼─▶ marketplace  10%
-                                  └─▶ Ramal   0.25% of the payment
+                                  └─▶ Ramal   0.05% of the payment
              one transaction
 ```
 
@@ -55,7 +55,7 @@ npm test                        # SDK tests
 stellar contract build          # run first: the factory tests load the router Wasm
 cargo test                      # 26 tests
 ./scripts/e2e-testnet.sh        # on-chain proof: escrow -> router -> 3 wallets (needs jq)
-./scripts/deploy-testnet.sh     # your own deployment (TREASURY=G... FEE_BPS=25)
+./scripts/deploy-testnet.sh     # your own deployment (TREASURY=G... FEE_BPS=5)
 ```
 
 ## Plug it in
@@ -97,7 +97,7 @@ react to a plain transfer. Ramal has three ways in:
 
 ## Pricing and business model
 
-**0.25% of each payment routed**, taken before the split. Creating a router costs
+**0.05% of each payment routed**, taken before the split. Creating a router costs
 only the network fee.
 
 - The fee is written into each router when it is created. No function can change
@@ -110,9 +110,9 @@ only the network fee.
 
 | Routed per month | Ramal earns |
 |---|---|
-| $100,000 | $250 |
-| $1,000,000 | $2,500 |
-| $10,000,000 | $25,000 |
+| $100,000 | $50 |
+| $1,000,000 | $500 |
+| $10,000,000 | $5,000 |
 
 The code is open source, so anyone can deploy a router with no fee. What the fee
 pays for is the official factory: verified routers, a maintained SDK and, before
@@ -146,14 +146,14 @@ network limit is 100M.
 
 | Contract | Address |
 |---|---|
-| Router factory | `CABU36QB73X45ZL52XIO2U23LUDBTDVVYSDBLU4WGNSIWVARVYQLDOP5` |
-| Example storefront | `CD4TG47T6QQXJD6ZSSNDQWKWAJZOY4YBKXO2XSBCVUEHEJSW5G2LAQYV` |
-| Router used by the storefront | `CAO6AIVR4KMSU6QCXBENHZ2BOJM5ZQE3GDMCB27BCXQ5IJUDAAQYDTP6` |
-| Escrow from the E2E run | `CC3S27TUT5SQEIM3WNSIGVPWY7L2KTVEOQGIX4ZZ26O7KMNFDAY3OOOW` |
-| Router from the E2E run | `CATWJCEZ366POQCA4XG6TDYXBNWR7UYPPJ7CTR64VYC35Q7AORAGRBJ7` |
+| Router factory | `CAUC5NDF6LZOPBQBLD237QP6MOFII2JL5ANEMRVGHVBQQP6KRGP2A2PU` |
+| Example storefront | `CBSR6W72NWHZF4QSOXQSDMU5IQD2PPN5J5QU467EC6MAGFFUKDDOINV3` |
+| Router used by the storefront | `CCFD6TXQSJTVQ4XIK6OQEBEOUL3PJ5IJC6Y6JDPENKQO636JQ7DKCS43` |
+| Escrow from the E2E run | `CCN3BXDO53YND3BHNXQNDPDAEAARIH7ZOGNIQFSN76AVV66X65M6BSXZ` |
+| Router from the E2E run | `CBOM5G2YD5OHTAASL5LGFEHE2GNEAPI6DCNAEPRSLI7BGGCPHE3SIWD5` |
 
 A payment through the SDK:
-[`d39cd90a…1a26db1`](https://stellar.expert/explorer/testnet/tx/d39cd90a013c37b7ca504cce3272322f10c8dc192d7e5023a0df3a68b1a26db1).
+[`50bc4959…3858220`](https://stellar.expert/explorer/testnet/tx/50bc495900d9b38bc9f596b210740130514aa6202c20c5f1a49b7e6be3858220).
 All addresses are in [`deployment.testnet.json`](packages/sdk/src/deployment.testnet.json).
 
 ## What was built during Stellar Hacks: Full Orbit

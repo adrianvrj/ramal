@@ -19,7 +19,7 @@ type FlowSpec = {
   /** Where streams start and finish turning, as fractions of the width. */
   bend: [from: number, to: number];
   gap: number;
-  /** Arrival of the fee stream. It carries one dot for every 400 in the payment when there are 40 lanes. */
+  /** Arrival of the fee, drawn as a thin line. */
   fee?: number;
   /** Selector of text that sits on the ribbon. Dots fade out around it. */
   calm?: string;
@@ -244,21 +244,21 @@ export function DotFlow(spec: FlowSpec) {
   return <DotCanvas make={make} id={JSON.stringify(spec)} />;
 }
 
-/** 400 dots, one of them the fee: 0.25% drawn as it is. */
-export function OneInFourHundred() {
+/** 2,000 dots, one of them the fee: 0.05% drawn as it is. */
+export function FeeInDots() {
   const make = (w: number, h: number): Draw => {
-    const cols = w > 460 ? 40 : 25;
-    const rows = 400 / cols;
+    const cols = w > 460 ? 80 : 50;
+    const rows = 2000 / cols;
     const [cw, ch] = [w / cols, h / rows];
     const max = Math.min(cw, ch) * 0.3;
     const feeAt = Math.floor(rows * 0.4) * cols + Math.floor(cols * 0.7);
     return (ctx, _w, _h, t) => {
-      for (let i = 0; i < 400; i++) {
+      for (let i = 0; i < 2000; i++) {
         const [cx, cy] = [((i % cols) + 0.5) * cw, (Math.floor(i / cols) + 0.5) * ch];
         const wave = 0.5 + 0.5 * Math.sin(cx * 0.016 + cy * 0.03 - t * 1.4);
         ctx.fillStyle = i === feeAt ? AMBER : `rgb(26 68 242 / ${0.16 + 0.3 * wave})`;
         ctx.beginPath();
-        ctx.arc(cx, cy, i === feeAt ? max * 1.5 : max * (0.55 + 0.35 * wave), 0, 7);
+        ctx.arc(cx, cy, i === feeAt ? max * 1.9 : max * (0.55 + 0.35 * wave), 0, 7);
         ctx.fill();
       }
     };
