@@ -249,13 +249,6 @@ All addresses are in [`deployment.testnet.json`](packages/sdk/src/deployment.tes
 
 ## What was built during Stellar Hacks: Full Orbit
 
-A proof of concept existed before the submission period opened on December 14, 2026.
-
-**Before (December 5–6):** the router and factory without fees, the receive hook
-and an escrow change, a Spanish test UI, and 43 tests.
-
-**During the hackathon:**
-
 - Protocol fee: capped, fixed per router, isolated from failures, with a property
   test over random splits.
 - TypeScript SDK, which the web app itself runs on, with tests and a runnable example.
