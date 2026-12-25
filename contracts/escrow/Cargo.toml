@@ -1,6 +1,6 @@
 [package]
 name = "escrow"
-description = "Trustless Work single-release escrow"
+description = "Trustless Work single-release escrow, plus a call that tells contracts they were paid"
 version = "0.0.0"
 edition = "2021"
 publish = false

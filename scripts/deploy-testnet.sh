@@ -35,8 +35,7 @@ upload() {
 }
 
 echo "› Uploading Wasm"
-# The demo escrow is already uploaded to testnet. Its source is not in this repository.
-ESCROW_HASH="$(jq -r .wasmHashes.escrow "$OUT")"
+ESCROW_HASH="$(upload escrow.wasm)"
 ROUTER_HASH="$(upload payment_router.wasm)"
 echo "  escrow  $ESCROW_HASH"
 echo "  router  $ROUTER_HASH"
