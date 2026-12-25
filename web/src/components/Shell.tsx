@@ -1,11 +1,11 @@
 import { formatAmount, isAddress } from "@ramal/sdk";
-import { ArrowLeftRight, ChevronsUpDown, CodeXml, ExternalLink, FlaskConical, House, LogOut, Plus, Search, Split, Users } from "lucide-react";
+import { ArrowLeftRight, ChevronsUpDown, CodeXml, ExternalLink, FlaskConical, House, LogOut, Menu, Plus, Search, Split, Users, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { explorer, short } from "../lib/ramal";
 import { peopleIn, type Overview } from "../lib/splits";
 import { nameOf, type Signer } from "../lib/wallet";
 import { SplitGlyph, labelOf } from "./shared";
-import { AppIcon, CopyButton } from "./ui";
+import { AppIcon, CopyButton, Mark } from "./ui";
 
 const MAIN = [
   ["", "Home", House],
@@ -40,7 +40,31 @@ export function Shell({ page, param, signer, xlm, overview, onLeave, children }:
       {label}
     </a>
   );
-  const account = <Account signer={signer} xlm={xlm} onLeave={onLeave} />;
+  // On phones the sidebar slides in from the menu button.
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const shut = useRef<HTMLButtonElement>(null);
+  const back = () => {
+    setOpen(false);
+    requestAnimationFrame(() => toggle.current?.focus());
+  };
+  useEffect(() => {
+    if (!open) return;
+    shut.current?.focus();
+    document.documentElement.classList.add("menu-open");
+    const wide = matchMedia("(min-width: 861px)");
+    const close = () => setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && back();
+    addEventListener("keydown", onKey);
+    addEventListener("hashchange", close);
+    wide.addEventListener("change", close);
+    return () => {
+      document.documentElement.classList.remove("menu-open");
+      removeEventListener("keydown", onKey);
+      removeEventListener("hashchange", close);
+      wide.removeEventListener("change", close);
+    };
+  }, [open]);
 
   return (
     <div className="frame">
@@ -59,8 +83,15 @@ export function Shell({ page, param, signer, xlm, overview, onLeave, children }:
         <span>Payments here use play money.</span>
       </p>
       <div className="shell">
-        <aside className="side">
-          {account}
+        <div className="shade" onClick={() => setOpen(false)} />
+        <aside id="side" className={open ? "side open" : "side"} onClick={(e) => (e.target as HTMLElement).closest("a[href^='#']") && setOpen(false)}>
+          <div className="side-head">
+            <Account signer={signer} xlm={xlm} onLeave={onLeave} />
+            <button ref={shut} className="menu-toggle" aria-label="Close menu" onClick={back}>
+              <X size={22} aria-hidden />
+            </button>
+          </div>
+          <Finder overview={overview} />
           <nav aria-label="Main">{MAIN.map(link)}</nav>
           {splits.length > 0 && (
             <nav aria-label="Your splits">
@@ -84,9 +115,15 @@ export function Shell({ page, param, signer, xlm, overview, onLeave, children }:
             </button>
           </div>
         </aside>
-        <div className="stage">
+        <div className="stage" inert={open}>
           <header className="bar">
-            <div className="bar-account">{account}</div>
+            <button ref={toggle} className="menu-toggle" aria-label="Open menu" aria-expanded={open} aria-controls="side" onClick={() => setOpen(true)}>
+              <Menu size={22} aria-hidden />
+            </button>
+            <a className="logo" href="#/" aria-label="Ramal, home">
+              <Mark size={20} />
+              Ramal
+            </a>
             <Finder overview={overview} />
             <a className="btn primary" href="#/create">
               <Plus size={16} aria-hidden />
@@ -98,9 +135,6 @@ export function Shell({ page, param, signer, xlm, overview, onLeave, children }:
           </main>
         </div>
       </div>
-      <nav className="tabbar" aria-label="Main">
-        {MAIN.map(link)}
-      </nav>
     </div>
   );
 }
@@ -137,13 +171,6 @@ function Account({ signer, xlm, onLeave }: Pick<Props, "signer" | "xlm" | "onLea
         <a href={explorer.address(signer.address)} target="_blank" rel="noreferrer">
           <ExternalLink size={16} aria-hidden /> Stellar explorer
         </a>
-        <span className="menu-mobile">
-          {BUILD.map(([key, label, Icon]) => (
-            <a key={key} href={`#/${key}`}>
-              <Icon size={16} aria-hidden /> {label}
-            </a>
-          ))}
-        </span>
         <button onClick={onLeave}>
           <LogOut size={16} aria-hidden /> Sign out
         </button>

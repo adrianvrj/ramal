@@ -23,6 +23,8 @@ type FlowSpec = {
   fee?: number;
   /** Selector of text that sits on the ribbon. Dots fade out around it. */
   calm?: string;
+  /** Runs top to bottom, starting from the right. The canvas is turned with CSS. */
+  down?: boolean;
 };
 
 type Track = { x: Float32Array; y: Float32Array };
@@ -192,7 +194,12 @@ export function DotFlow(spec: FlowSpec) {
         ctx.fill(front >= width ? whole[i] : outline(band, w, spec.bend, front));
       });
       const text = spec.calm ? document.querySelector<HTMLElement>(spec.calm) : null;
-      const box = text && {
+      const box = text && spec.down ? {
+        x: text.offsetTop + text.offsetHeight / 2,
+        y: h - text.offsetLeft - text.offsetWidth / 2,
+        w: text.offsetHeight / 2,
+        h: text.offsetWidth / 2,
+      } : text && {
         x: text.offsetLeft + text.offsetWidth / 2,
         y: text.offsetTop,
         w: text.offsetWidth / 2,

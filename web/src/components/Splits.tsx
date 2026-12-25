@@ -55,7 +55,10 @@ export function SplitsPage({ data }: { data: Overview }) {
                 <SplitGlyph shares={s.info.recipients.map((r) => r.share_bps)} size={24} />
                 <span>
                   <span className="strong">{labelOf(s.id)}</span>
-                  <span className="mono muted">{short(s.id, 6)}</span>
+                  <span className="wide-only mono muted">{short(s.id, 6)}</span>
+                  <span className="phone-only muted">
+                    {s.info.controller ? "Editable" : "Locked"}, {s.info.recipients.length} people
+                  </span>
                 </span>
               </a>
             </td>

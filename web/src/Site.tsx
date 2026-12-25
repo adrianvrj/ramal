@@ -48,7 +48,7 @@ export default function Site() {
             <a href="#developers">Developers</a>
           </nav>
           <a className="btn small primary" href="/app/">
-            {signedIn ? "Open dashboard" : "Sign in"}
+            {signedIn ? "Dashboard" : "Sign in"}
           </a>
           <button ref={toggle} className="menu-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
             {open ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}

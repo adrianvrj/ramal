@@ -134,6 +134,7 @@ export function PaymentsTable({ payments, showSplit = true, paged = true, extern
             <a className="strong num" {...(external ? { href: explorer.tx(p.hash), target: "_blank", rel: "noreferrer" } : { href: `#/payment/${p.key}` })}>
               {money(p.total, p.token)}
             </a>
+            {showSplit && <span className="phone-only muted">{labelOf(p.split)}</span>}
           </td>
           <td>
             <Status payment={p} />
