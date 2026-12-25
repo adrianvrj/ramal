@@ -46,8 +46,8 @@ function Hero() {
     <section className="hero">
       <div className="wrap hero-words">
         <h1>
-          You get paid. <br />
-          So does everyone else.
+          Split every payment <br />
+          the moment it’s made
         </h1>
         <p>
           When a customer pays, Ramal sends the seller, the platform and every partner their share in the same transaction. On
