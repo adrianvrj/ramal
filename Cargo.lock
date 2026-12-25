@@ -645,6 +645,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2bfcf67fea2815c2fc3b90873fae90957be12ff417335dfadc7f52927feb03b2"
 
 [[package]]
+name = "escrow"
+version = "0.0.0"
+dependencies = [
+ "payment-router",
+ "payment-router-interface",
+ "soroban-sdk",
+ "soroban-token-sdk",
+]
+
+[[package]]
 name = "ethnum"
 version = "1.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1551,6 +1561,15 @@ dependencies = [
  "stellar-xdr",
  "syn",
  "thiserror",
+]
+
+[[package]]
+name = "soroban-token-sdk"
+version = "29.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "38823d5a6c72e5af4b34ee4aef233045c2bc6f6d8c8047db806aede4d2ba6e6d"
+dependencies = [
+ "soroban-sdk",
 ]
 
 [[package]]
