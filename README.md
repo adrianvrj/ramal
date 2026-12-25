@@ -81,6 +81,44 @@ from a wallet or the release of an escrow, and a router can pay another router.
 | Write your own contract | You carry the three problems above, and the risk of getting them wrong |
 | [SoroSplits][sorosplits] | The closest project on Stellar, funded by its Community Fund. In its published design, an administrator starts each distribution. With Ramal, the payment itself does |
 
+## Built on Trustless Work
+
+We didn't want to write one more escrow. Stellar already has a good one:
+[Trustless Work][trustless-work], which holds a client's money until the work is
+approved. So we started from their contract, and ran into problem number 2.
+
+When the work is approved, their escrow sends the money and finishes. If the
+receiver is a person, that is all you need. If the receiver is a router, the money
+arrives and **nothing tells the router to share it**. The team would still be waiting
+for someone to send a second transaction.
+
+It was missing one thing: a tap on the shoulder. We added it.
+
+```
+Trustless Work today    approve ──▶ escrow pays the router ──▶ someone has to trigger the split
+
+With our change         approve ──▶ escrow pays the router ──▶ "you've been paid" ──▶ the whole team is paid
+                        └──────────────────── one transaction ───────────────────┘
+```
+
+After the escrow has sent the money, it calls `on_receive` on each contract that
+received some. That is the entire change, and it is careful with what was already there:
+
+- **Nothing else moves.** The escrow's functions and stored data stay the same, and
+  its 20 original tests still pass, untouched. We added 8 more, and one event that
+  records the call.
+- **It can't block a payout.** The call comes last, when the money has already been
+  delivered. If the receiver ignores it or fails, the release still goes through.
+- **People don't notice.** Escrows that pay a normal wallet work exactly as before.
+
+It isn't only for Ramal. With the same call, a treasury or a payroll contract could
+react the moment an escrow pays it.
+
+**See it work:** open **Demos** in the app and run the escrow. One approval pays the
+whole team. The escrow in the demo is our modified version, deployed on testnet. It is
+not an official Trustless Work release, and our next step is to propose the change to them.
+The router, the factory and the SDK are our own code.
+
 ## How to run
 
 You need Node 22.12 or later. The app uses contracts already deployed on testnet.
@@ -133,9 +171,8 @@ let _ = PaymentReceiverClient::new(&e, &router)
     .try_on_receive(&e.current_contract_address(), &token.address, &price);
 ```
 
-**From an escrow**, set the router as the receiver. This needs an escrow that
-calls the hook. The demo uses a Trustless Work escrow that we changed to call it.
-That change is deployed on testnet and is not merged upstream.
+**From an escrow**, set the router as the receiver. The escrow has to make the
+`on_receive` call, like the [Trustless Work version we modified](#built-on-trustless-work).
 
 ### Why a hook?
 
@@ -257,3 +294,4 @@ which has no open source licence. Only its testnet deployment is used here.
 [payout-guide]: https://developers.stellar.org/docs/build/guides/tokens/pay-out-from-a-contract
 [stripe]: https://stripe.com/connect/pricing
 [sorosplits]: https://communityfund.stellar.org/submissions/rec7WPgnHqLHBaH3E
+[trustless-work]: https://github.com/Trustless-Work/trustlesswork-smart-contract-stellar
