@@ -3,6 +3,51 @@
 **One payment pays everyone.** A customer pays once, and the seller, the platform
 and the partner each get their share in the same Stellar transaction.
 
+**[Try it live](https://ramal-five.vercel.app)**, with a test wallet and nothing to install.
+
+![A split in the Ramal dashboard: who gets paid, their shares and the latest payments](web/public/product.webp)
+
+> **Status:** live on Stellar testnet. Tested, **not externally audited**. Don't
+> route real money through it yet.
+
+## The problem
+
+A customer buys a $250 lamp from a marketplace. $225 belongs to the seller and
+$25 to the marketplace. But the $250 lands in **one** wallet.
+
+So the marketplace is holding someone else's money, and the seller is waiting for
+a second payment. That payment can be late, wrong, or never sent. Add a courier
+and an affiliate, and one sale becomes three debts.
+
+This is how a lot of the internet gets paid:
+
+- **Marketplaces made 62% of the world's online retail sales** in 2024, about
+  $2.4 trillion. 81% of what they sold came from other sellers.
+  [Euromonitor][euromonitor]
+- **85% of freelancers are paid late** at least some of the time. [Remote][remote]
+
+Stellar moves money in seconds, and more of it than ever: $11.4 billion in
+stablecoin transfers in the second quarter of 2026, [a record][stellar-q2]. But a
+transfer still has one receiver. Dividing it is left to each team, and that is
+harder than it looks:
+
+1. **One wallet can stop everybody's payment.** A wallet can't receive USDC until
+   its owner has enabled it. Stellar's own [developer guide][payout-guide] warns that
+   in a contract paying many people, "one recipient who can't receive stops every payout."
+2. **Contracts don't know they were paid.** A Stellar token doesn't tell a contract
+   that money arrived, so dividing it usually takes a second transaction that
+   someone has to remember to send.
+3. **The deal can change after the money is in.** If someone can edit the shares, the
+   people waiting to be paid are trusting that person.
+
+Every marketplace, escrow and creator app on Stellar meets these three problems,
+and each one solves them alone, in a contract that holds other people's money.
+
+## The solution
+
+Ramal is that contract, built once for everyone. You say who gets what and
+get one address. Money paid through it never stops at the platform:
+
 ```
                                   ┌─▶ seller       90%
 buyer ──▶ your app ──▶ router ────┼─▶ marketplace  10%
@@ -10,23 +55,31 @@ buyer ──▶ your app ──▶ router ────┼─▶ marketplace  10%
              one transaction
 ```
 
-> **Try it:** [ramal-five.vercel.app](https://ramal-five.vercel.app)
->
-> **Status:** live on Stellar testnet. Tested, **not externally audited**. Don't
-> route real money through it yet.
+| Without Ramal | With Ramal |
+|---|---|
+| The platform collects, then owes everyone | Everyone is paid in the customer's own transaction |
+| One wallet that can't receive blocks the rest | The rest are paid, and that share is held until its owner can claim it |
+| Shares can change after the client has paid | Lock the split and nobody can edit it, including us |
+| You trust the platform's word on who gets what | Anyone can check the split on-chain before paying |
+| Each team writes and secures its own contract | Two SDK calls from an app, or a transfer and one call from a contract |
 
-## Who it is for
+It works like a building block. The same router takes a sale from a shop, a payment
+from a wallet or the release of an escrow, and a router can pay another router.
 
-Teams on Stellar whose payments belong to more than one party:
+### Who it is for
 
 - **Marketplaces** that pay a seller and keep a commission.
-- **Escrow and freelance platforms** that pay a whole team on release.
+- **Escrow and freelance platforms** that pay a whole team when the work is approved.
 - **Apps with affiliates, royalties or revenue share.**
 
-Today each of them writes and secures its own splitting contract. The hard part
-is not the percentages. It is what happens when a wallet has no trustline, when a
-unit is lost to rounding, or when someone edits the split after the client paid.
-Ramal is that part, already built.
+### What teams use today
+
+| Option | What is still missing |
+|---|---|
+| Collect first and pay out later | The platform holds the money, and every payout is one more payment to send |
+| Stripe Connect | Made for bank accounts and cards. Platforms that set their own prices pay [0.25% + 25¢ per payout, and $2 per active account each month][stripe] |
+| Write your own contract | You carry the three problems above, and the risk of getting them wrong |
+| [SoroSplits][sorosplits] | The closest project on Stellar, funded by its Community Fund. In its published design, an administrator starts each distribution. With Ramal, the payment itself does |
 
 ## How to run
 
@@ -197,3 +250,10 @@ Apache-2.0.
 The source of the escrow used in the demo is not in this repository. It derives from
 [Trustless Work](https://github.com/Trustless-Work/trustlesswork-smart-contract-stellar),
 which has no open source licence. Only its testnet deployment is used here.
+
+[euromonitor]: https://www.euromonitor.com/article/digital-disruptors-the-global-online-marketplace-landscape-in-2025
+[remote]: https://remote.com/blog/contractor-management/reversing-late-payment-culture
+[stellar-q2]: https://stellar.org/blog/foundation-news/q2-2026-what-stellar-was-built-for-has-arrived
+[payout-guide]: https://developers.stellar.org/docs/build/guides/tokens/pay-out-from-a-contract
+[stripe]: https://stripe.com/connect/pricing
+[sorosplits]: https://communityfund.stellar.org/submissions/rec7WPgnHqLHBaH3E
