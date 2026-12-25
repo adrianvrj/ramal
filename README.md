@@ -106,7 +106,7 @@ received some. That is the entire change, and it is careful with what was alread
 
 - **Nothing else moves.** The escrow's functions and stored data stay the same, and
   its 20 original tests still pass, untouched. We added 8 more, and one event that
-  records the call.
+  records the call. [See the exact change][escrow-change].
 - **It can't block a payout.** The call comes last, when the money has already been
   delivered. If the receiver ignores it or fails, the release still goes through.
 - **People don't notice.** Escrows that pay a normal wallet work exactly as before.
@@ -115,9 +115,10 @@ It isn't only for Ramal. With the same call, a treasury or a payroll contract co
 react the moment an escrow pays it.
 
 **See it work:** open **Demos** in the app and run the escrow. One approval pays the
-whole team. The escrow in the demo is our modified version, deployed on testnet. It is
-not an official Trustless Work release, and our next step is to propose the change to them.
-The router, the factory and the SDK are our own code.
+whole team. The escrow is in [`contracts/escrow`](contracts/escrow), and building it gives
+the same Wasm that is deployed on testnet. It is not an official Trustless Work release,
+and our next step is to propose the change to them. The router, the factory and the SDK
+are our own code.
 
 ## How to run
 
@@ -144,7 +145,7 @@ npm test                        # SDK tests
 
 # Contracts: needs Rust, the wasm32v1-none target and the Stellar CLI
 stellar contract build          # run first: the factory tests load the router Wasm
-cargo test                      # 26 tests
+cargo test                      # 54 tests
 ./scripts/e2e-testnet.sh        # on-chain proof: escrow -> router -> 3 wallets (needs jq)
 ./scripts/deploy-testnet.sh     # your own deployment (TREASURY=G... FEE_BPS=5)
 ```
@@ -269,6 +270,7 @@ and an escrow change, a Spanish test UI, and 43 tests.
 |---|---|
 | `contracts/router` | Split, fee, held balances, controller and lock |
 | `contracts/router-factory` | Deploys routers at predictable addresses; `is_router` |
+| `contracts/escrow` | Trustless Work's escrow, plus the call that tells a contract it was paid |
 | `contracts/example-storefront` | Example integration |
 | `crates/payment-router-interface` | What another contract needs to integrate |
 | `packages/sdk` | TypeScript SDK |
@@ -284,9 +286,9 @@ and an escrow change, a Spanish test UI, and 43 tests.
 
 Apache-2.0.
 
-The source of the escrow used in the demo is not in this repository. It derives from
-[Trustless Work](https://github.com/Trustless-Work/trustlesswork-smart-contract-stellar),
-which has no open source licence. Only its testnet deployment is used here.
+The exception is [`contracts/escrow`](contracts/escrow), which comes from
+[Trustless Work][trustless-work]. We use and modify it with their permission, and it is not
+covered by this licence.
 
 [euromonitor]: https://www.euromonitor.com/article/digital-disruptors-the-global-online-marketplace-landscape-in-2025
 [remote]: https://remote.com/blog/contractor-management/reversing-late-payment-culture
@@ -295,3 +297,4 @@ which has no open source licence. Only its testnet deployment is used here.
 [stripe]: https://stripe.com/connect/pricing
 [sorosplits]: https://communityfund.stellar.org/submissions/rec7WPgnHqLHBaH3E
 [trustless-work]: https://github.com/Trustless-Work/trustlesswork-smart-contract-stellar
+[escrow-change]: https://github.com/adrianvrj/ramal/commit/82aee067ea
