@@ -1,5 +1,5 @@
 import { Code, WAYS } from "./Code";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { config, explorer, feePercent, pct, short } from "../lib/ramal";
 import { sample } from "../lib/sample";
 import { COBALT, CORAL, MINT, SKY, colorOf } from "../lib/palette";
@@ -22,11 +22,24 @@ export function Home({ onUse }: { onUse: (percents: number[]) => void }) {
 
 const xlm = (units: bigint) => (Number(units) / 1e7).toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 
-// Where each recipient's stream arrives, as a fraction of the hero's height.
-const ENDS = [0.115, 0.265, 0.42, 0.745];
-const FEE_END = 0.95;
+// Where each stream arrives and the incoming payment sits, as fractions of the drawing's height.
+const WIDE = { ends: [0.115, 0.265, 0.42, 0.745], fee: 0.95, endSize: 0.32, trunk: [0.795, 0.33], bend: [0.44, 0.94] } satisfies Shape;
+// On phones the words sit above the drawing, so the payment comes in at the middle.
+const NARROW = { ends: [0.07, 0.225, 0.38, 0.655], fee: 0.93, endSize: 0.3, trunk: [0.6, 0.38], bend: [0.4, 0.94] } satisfies Shape;
+type Shape = { ends: number[]; fee: number; endSize: number; trunk: [number, number]; bend: [number, number] };
+
+const phone = matchMedia("(max-width: 700px)");
+const usePhone = () =>
+  useSyncExternalStore(
+    (changed) => {
+      phone.addEventListener("change", changed);
+      return () => phone.removeEventListener("change", changed);
+    },
+    () => phone.matches,
+  );
 
 function Hero() {
+  const shape = usePhone() ? NARROW : WIDE;
   const kept = sample.paid - sample.recipients.reduce((sum, r) => sum + r.got, 0n);
   return (
     <section className="hero">
@@ -49,12 +62,12 @@ function Hero() {
         <DotFlow
           lanes={lanesFor(sample.recipients.map((r) => r.bps), 40)}
           colors={[MINT, SKY, CORAL, COBALT]}
-          ends={ENDS}
-          endSize={0.32}
-          trunk={[0.795, 0.33]}
-          bend={[0.44, 0.94]}
+          ends={shape.ends}
+          endSize={shape.endSize}
+          trunk={shape.trunk}
+          bend={shape.bend}
           gap={7.5}
-          fee={FEE_END}
+          fee={shape.fee}
           calm=".hero-in"
         />
         <div className="hero-in">
@@ -65,14 +78,14 @@ function Hero() {
         </div>
         <ul className="hero-out">
           {sample.recipients.map((r, i) => (
-            <li key={r.role} style={{ top: `${ENDS[i] * 100}%` }}>
+            <li key={r.role} style={{ top: `${shape.ends[i] * 100}%` }}>
               <span>
                 {r.role} <span className="muted">{pct(r.bps)}</span>
               </span>
               <strong>{xlm(r.got)}</strong>
             </li>
           ))}
-          <li className="hero-fee" style={{ top: `${FEE_END * 100}%` }}>
+          <li className="hero-fee" style={{ top: `${shape.fee * 100}%` }}>
             <span>
               Ramal <span className="muted">{feePercent}%</span>
             </span>
@@ -174,7 +187,10 @@ function Product() {
         <h2>Know where every payment went</h2>
         <p className="lead">See what came in, who got what and what is still waiting. It is all read from the public Stellar network.</p>
         <figure>
-          <img src="/product.webp" width={2560} height={1640} loading="lazy" alt="A split called Online store in the Ramal app, with three people, their shares and the latest payments" />
+          <picture>
+            <source media="(max-width: 700px)" srcSet="/product-phone.webp" width={1170} height={1890} />
+            <img src="/product.webp" width={2560} height={1640} loading="lazy" alt="A split called Online store in the Ramal app, with three people, their shares and the latest payments" />
+          </picture>
         </figure>
       </div>
     </section>

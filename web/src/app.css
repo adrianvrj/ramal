@@ -232,9 +232,15 @@ input.amount:not([type="radio"], [type="range"]) { min-height: 48px; font-size: 
 }
 @media (max-width: 560px) {
   .overview-side { grid-template: auto auto / minmax(0, 1fr); }
-  .setup li { flex-wrap: wrap; padding-block: 12px; }
+  .setup li { flex-wrap: wrap; padding-block: 14px; }
+  .setup li > div { flex: 1 1 calc(100% - 60px); }
   .setup .btn { margin-left: 40px; }
   .public-bar { padding: 0 16px; }
+  .table th:first-child, .table td:first-child { padding-left: 0; }
+  .table th:last-child, .table td:last-child { padding-right: 0; }
+  .table td { height: 50px; }
+  .pager span:first-child { padding-left: 0; }
+  .code pre { font-size: 12.500px; }
   .chart-days { font-size: 11px; }
   .chart-days span:nth-child(even) { visibility: hidden; }
   .volume-head { gap: 28px; }
