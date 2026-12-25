@@ -45,10 +45,13 @@ function Hero() {
   return (
     <section className="hero">
       <div className="wrap hero-words">
-        <h1>One payment pays everyone</h1>
+        <h1>
+          You get paid. <br />
+          So does everyone else.
+        </h1>
         <p>
-          A customer pays once. The seller, the platform and the partner each get their share on the spot. Ramal splits payments
-          on Stellar for you, for {feePercent}%.
+          When a customer pays, Ramal sends the seller, the platform and every partner their share in the same transaction. On
+          Stellar, for {feePercent}%.
         </p>
         <div className="actions">
           <a className="btn primary" href="/app/#/create">

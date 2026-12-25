@@ -39,7 +39,7 @@ export function Footer({ signedIn }: { signedIn: boolean }) {
               <Mark />
               Ramal
             </a>
-            <p>Split payments on Stellar. One payment comes in and everyone gets their share.</p>
+            <p>Split payments on Stellar. You get paid, and so does everyone else.</p>
           </div>
           <nav className="foot-links" aria-label="Footer">
             <Column title="Product">

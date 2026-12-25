@@ -1,7 +1,7 @@
 # Ramal
 
-**One payment pays everyone.** A customer pays once, and the seller, the platform
-and the partner each get their share in the same Stellar transaction.
+**You get paid. So does everyone else.** When a customer pays, Ramal sends the seller,
+the platform and every partner their share in the same Stellar transaction.
 
 **[Try it live](https://ramal-five.vercel.app)**, with a test wallet and nothing to install.
 
