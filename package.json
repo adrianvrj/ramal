@@ -1,0 +1,15 @@
+{
+  "name": "ramal-monorepo",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22.12" },
+  "workspaces": ["packages/sdk", "web"],
+  "scripts": {
+    "dev": "npm run build -w @ramal/sdk && npm run dev -w web",
+    "build": "npm run build -w @ramal/sdk && npm run build -w web",
+    "start": "npm run start -w web",
+    "test": "npm run build -w @ramal/sdk && npm test -w @ramal/sdk",
+    "example": "npm run build -w @ramal/sdk && node packages/sdk/examples/quickstart.mjs"
+  }
+}

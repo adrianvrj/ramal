@@ -1,0 +1,24 @@
+{
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "friendbotUrl": "https://friendbot.stellar.org",
+  "deployer": "GBKWLUUQYW5USVAINWXVSWUSQETRXAXWT2ZOVBTI5UEUPNGKYTNXXDTJ",
+  "contracts": {
+    "routerFactory": "CABU36QB73X45ZL52XIO2U23LUDBTDVVYSDBLU4WGNSIWVARVYQLDOP5",
+    "escrowDeployer": "CARPHQXM7TO4QHQ7KOBGVKL45TM7GDU4LD2DIWSKXRHP4DJX7YRKKPA6",
+    "storefront": "CD4TG47T6QQXJD6ZSSNDQWKWAJZOY4YBKXO2XSBCVUEHEJSW5G2LAQYV",
+    "storefrontRouter": "CAO6AIVR4KMSU6QCXBENHZ2BOJM5ZQE3GDMCB27BCXQ5IJUDAAQYDTP6"
+  },
+  "wasmHashes": {
+    "escrow": "ac2f3e28b9ccfb91abc0cfa17bb41015dd21f827fe445dcdef867027f6c13f33",
+    "router": "07fd19d0f04175d3d628e8fd7dc8dfe7285226a6c74a945f2677a1098533a58f"
+  },
+  "fee": { "treasury": "GBKWLUUQYW5USVAINWXVSWUSQETRXAXWT2ZOVBTI5UEUPNGKYTNXXDTJ", "bps": 25 },
+  "tokens": [
+    { "symbol": "XLM", "contract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC", "decimals": 7, "native": true },
+    { "symbol": "USDC", "contract": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA", "decimals": 7, "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5" }
+  ],
+  "deployedAt": "2026-12-25T20:07:17Z"
+}

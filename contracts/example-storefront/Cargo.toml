@@ -1,0 +1,18 @@
+[package]
+name = "example-storefront"
+description = "Example: a third-party contract that plugs into a Ramal router"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+payment-router-interface = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+payment-router = { path = "../router" }

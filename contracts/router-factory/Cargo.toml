@@ -1,0 +1,18 @@
+[package]
+name = "payment-router-factory"
+description = "Deploys payment routers at deterministic addresses from one fixed Wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+payment-router-interface = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+payment-router = { path = "../router" }

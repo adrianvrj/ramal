@@ -1,0 +1,16 @@
+{
+  "name": "@ramal/sdk",
+  "version": "0.1.0",
+  "description": "Create and pay Ramal payment routers on Stellar",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": { "@stellar/stellar-sdk": "^17.5.0" },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^5.9.0" }
+}
